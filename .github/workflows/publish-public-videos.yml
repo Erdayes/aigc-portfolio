@@ -29,6 +29,10 @@ jobs:
           cp -r posters models _site/
           cp videos/*.mp4 _site/videos/
           gh release download enhanced-videos-20261213 --dir _site/videos --clobber --pattern home-first-v4.mp4 --pattern home-middle-dec13-v4.mp4 --pattern ep01-fast.mp4 --pattern ep02-1-fast.mp4 --pattern ep02-2-fast.mp4
+          ls -lh _site/videos
+          test -s _site/videos/home-first-v4.mp4
+          test -s _site/videos/home-middle-dec13-v4.mp4
+          test -s _site/videos/ep01-fast.mp4
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
