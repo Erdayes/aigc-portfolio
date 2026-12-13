@@ -28,7 +28,7 @@ jobs:
           cp index.html _site/
           cp -r posters models _site/
           cp videos/*.mp4 _site/videos/
-          gh release download enhanced-videos-20261213 --dir _site/videos --clobber --pattern home-first-v4-web.mp4 --pattern home-middle-dec13-v4-web.mp4 --pattern ep01-fast-web.mp4 --pattern ep02-1-fast-web.mp4 --pattern ep02-2-fast-web.mp4
+          gh release download enhanced-videos-20261213 --dir _site/videos --clobber --pattern home-first-v4-web.mp4 --pattern home-middle-dec13-v4-web.mp4 --pattern ep01-fast-web.mp4 --pattern ep02-1-fast-web.mp4 --pattern ep02-2-fast-web.mp4 --pattern hero-03-web.mp4
           ls -lh _site/videos
           test -s _site/videos/home-first-v4-web.mp4
           test -s _site/videos/home-middle-dec13-v4-web.mp4
