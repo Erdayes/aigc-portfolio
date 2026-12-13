@@ -1188,7 +1188,7 @@ function open3D(cfg){
   aura.visible = false; ringA.visible = false; ringB.visible = false;
   fsLoading.textContent = '模型加载中…';
   fsLoading.style.display = 'grid';
-  new GLTFLoader().load(cfg.glb, (gltf) => {
+  const onModel = (gltf) => {
     const obj = gltf.scene || gltf;
     fitGLB(obj);
     enhanceMaterials(obj);
@@ -1207,10 +1207,25 @@ function open3D(cfg){
     controls.target.set(0, size.y * 0.5, 0);
     controls.update();
     fsLoading.style.display = 'none';
-  }, undefined, () => {
+  };
+  const onFail = () => {
     fsLoading.textContent = '模型加载失败（需通过本地服务器打开）';
     fsLoading.style.display = 'grid';
-  });
+  };
+  if(cfg.parts && cfg.parts.length){
+    Promise.all(cfg.parts.map(p => fetch(p).then(r => { if(!r.ok) throw new Error('HTTP '+r.status); return r.arrayBuffer(); })))
+      .then(chunks => {
+        const total = chunks.reduce((s,c) => s + c.byteLength, 0);
+        const merged = new Uint8Array(total);
+        let off = 0;
+        chunks.forEach(c => { merged.set(new Uint8Array(c), off); off += c.byteLength; });
+        return new GLTFLoader().parseAsync(merged.buffer, '');
+      })
+      .then(onModel)
+      .catch(onFail);
+  } else {
+    new GLTFLoader().load(cfg.glb, onModel, undefined, onFail);
+  }
 }
 function showPending(name){
   fsName.textContent = name;
@@ -1249,7 +1264,7 @@ window.addEventListener('resize', resize);
 
 const characters = {
   blue: { name: '蓝甲 · 昆虫战士', glb: 'models/insect_blue.glb', glow: 0x3a7bff, glow2: 0xff2d3f, emitColors: [0xff2d3f, 0xff5a3c] },
-  green: { name: '绿甲 · 昆虫战士', glb: 'models/insect_green.glb', glow: 0x35e08a, glow2: 0xff2d3f, emitColors: [0xff2d3f, 0xff5a3c] }
+  green: { name: '绿甲 · 昆虫战士', glb: 'models/insect_green.glb', parts: ['models/insect_green.glb.part0','models/insect_green.glb.part1','models/insect_green.glb.part2'], glow: 0x35e08a, glow2: 0xff2d3f, emitColors: [0xff2d3f, 0xff5a3c] }
 };
 
 // 暴露给主脚本调用（保持绿甲 3D / 其余待优化交互不变）
