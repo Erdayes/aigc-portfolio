@@ -810,22 +810,6 @@ html:has(dialog[open]){overflow:hidden}
 
   /* ---------- hero 精选卡片点击：全屏播放 ---------- */
   const heroVideos = { 'hero-01': 'videos/home-middle-dec13-v4-web.mp4', 'hero-02': 'videos/home-first-v4-web.mp4', 'hero-03': 'videos/hero-03.mp4', 'ep01': 'videos/ep01-fast-web.mp4', 'ep02-1': 'videos/ep02-1-fast-web.mp4', 'ep02-2': 'videos/ep02-2-fast-web.mp4' };
-  const warmedVideos = new Map();
-  function warmVideo(src){
-    if(!src || warmedVideos.has(src)) return;
-    const video = document.createElement('video');
-    video.preload = 'metadata'; video.muted = true; video.src = src;
-    warmedVideos.set(src, video); video.load();
-  }
-  document.querySelectorAll('[data-shot]').forEach(card => {
-    const warm = () => warmVideo(heroVideos[card.dataset.shot]);
-    card.addEventListener('pointerenter', warm, {once:true});
-    card.addEventListener('focus', warm, {once:true});
-    card.addEventListener('touchstart', warm, {once:true,passive:true});
-  });
-  window.addEventListener('load', () => {
-    ordered.forEach(item => { const image = new Image(); image.src = item.poster; });
-  }, {once:true});
   document.querySelectorAll('.hero-shot').forEach(s => {
     s.addEventListener('click', e => {
       e.preventDefault();
