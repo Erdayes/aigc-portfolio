@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+<link rel="preconnect" href="https://github.com">
+<link rel="preconnect" href="https://release-assets.githubusercontent.com">
+<link rel="preload" as="image" href="posters/09.jpg">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111813">
@@ -487,7 +490,7 @@ html:has(dialog[open]){overflow:hidden}
 
   <!-- Hero -->
   <section class="hero" aria-labelledby="headline">
-    <div class="hero-media"><img id="heroimg" alt="昆虫战士 AIGC 作品实拍帧"></div>
+    <div class="hero-media"><img fetchpriority="high" id="heroimg" alt="昆虫战士 AIGC 作品实拍帧"></div>
     <div class="hero-shade"></div>
     <div class="hero-topline">
       <span><i></i> SELECTED WORKS / 2026</span>
@@ -495,11 +498,11 @@ html:has(dialog[open]){overflow:hidden}
     </div>
     <div class="hero-shots" aria-label="首屏精选片段">
       <a class="artwork hero-shot" href="#" data-shot="hero-02" aria-label="播放：第二段影片">
-        <img src="posters/hero-02.png" alt="第二段影片">
+        <img fetchpriority="high" src="posters/hero-02.webp" alt="第二段影片">
         <span class="shot-cue" aria-hidden="true"><span class="shot-number">01</span><span class="shot-line"><i></i></span><span class="shot-play">▶</span></span>
       </a>
       <a class="artwork hero-shot hero-shot--fight" href="#" data-shot="hero-01" aria-label="播放：绿甲 vs 蓝甲 近身格斗">
-        <img src="posters/hero-01.png" alt="绿甲 vs 蓝甲 近身格斗">
+        <img src="posters/hero-01.webp" alt="绿甲 vs 蓝甲 近身格斗">
         <span class="fight-badge" aria-hidden="true">
           <span class="fight-text">精彩打斗</span>
           <span class="fight-arrow">↓</span>
@@ -507,7 +510,7 @@ html:has(dialog[open]){overflow:hidden}
         <span class="shot-cue" aria-hidden="true"><span class="shot-number">02</span><span class="shot-line"><i></i></span><span class="shot-play">▶</span></span>
       </a>
       <a class="artwork hero-shot" href="#" data-shot="hero-03" aria-label="播放：第三段影片">
-        <img src="posters/hero-03.png" alt="第三段影片">
+        <img src="posters/hero-03.webp" alt="第三段影片">
         <span class="shot-cue" aria-hidden="true"><span class="shot-number">03</span><span class="shot-line"><i></i></span><span class="shot-play">▶</span></span>
       </a>
     </div>
@@ -613,35 +616,35 @@ html:has(dialog[open]){overflow:hidden}
     <div class="poster-rail reveal">
       <figure>
         <a class="model-cell" href="#visual" data-char="green" style="--glow:rgba(70,220,150,.45)" aria-label="绿甲 · 昆虫战士 — 全屏查看 3D 模型">
-          <img src="models/cover_green_t.png" alt="绿甲昆虫战士" loading="lazy">
+          <img src="models/cover_green_t.webp" alt="绿甲昆虫战士" loading="lazy">
           <span class="cover-tag">点击查看 3D</span>
         </a>
         <figcaption><b>绿甲 · 昆虫战士</b><span>01</span></figcaption>
       </figure>
       <figure>
         <a class="model-cell" href="#visual" data-char="blue" style="--glow:rgba(80,140,255,.45)" aria-label="蓝甲 · 昆虫战士 — 待优化">
-          <img src="models/cover_blue_t.png" alt="蓝甲昆虫战士" loading="lazy">
+          <img src="models/cover_blue_t.webp" alt="蓝甲昆虫战士" loading="lazy">
           <span class="cover-tag pending">待优化</span>
         </a>
         <figcaption><b>蓝甲 · 昆虫战士</b><span>02</span></figcaption>
       </figure>
       <figure>
         <a class="model-cell" href="#visual" data-char="c1" style="--glow:rgba(190,190,205,.4)" aria-label="暗影特工 — 待优化">
-          <img src="models/cover_c1.png" alt="暗影特工" loading="lazy">
+          <img src="models/cover_c1.webp" alt="暗影特工" loading="lazy">
           <span class="cover-tag pending">待优化</span>
         </a>
         <figcaption><b>暗影特工</b><span>03</span></figcaption>
       </figure>
       <figure>
         <a class="model-cell" href="#visual" data-char="c2" style="--glow:rgba(255,80,70,.4)" aria-label="赤甲 · 昆虫战士 — 待优化">
-          <img src="models/cover_c2.png" alt="赤甲昆虫战士" loading="lazy">
+          <img src="models/cover_c2.webp" alt="赤甲昆虫战士" loading="lazy">
           <span class="cover-tag pending">待优化</span>
         </a>
         <figcaption><b>赤甲 · 昆虫战士</b><span>04</span></figcaption>
       </figure>
       <figure>
         <a class="model-cell" href="#visual" data-char="c3" style="--glow:rgba(160,90,180,.4)" aria-label="蝠翼战士 — 待优化">
-          <img src="models/cover_c3.png" alt="蝠翼战士" loading="lazy">
+          <img src="models/cover_c3.webp" alt="蝠翼战士" loading="lazy">
           <span class="cover-tag pending">待优化</span>
         </a>
         <figcaption><b>蝠翼战士</b><span>05</span></figcaption>
@@ -813,6 +816,9 @@ html:has(dialog[open]){overflow:hidden}
       }
     }
     vfPlayer.setAttribute('aria-label', '视频播放器');
+    const shot = Object.keys(heroVideos).find(key => heroVideos[key] === src);
+    vfPlayer.poster = shot && shot.startsWith('hero-') ? 'posters/' + shot + '.webp' : 'posters/hero-02.webp';
+    vfPlayer.preload = 'auto';
     vfPlayer.src = src;
     videofs.classList.add('open');
     videofs.setAttribute('aria-hidden','false');
@@ -830,7 +836,24 @@ html:has(dialog[open]){overflow:hidden}
   window.addEventListener('keydown', e => { if(e.key === 'Escape' && videofs.classList.contains('open')) closeVideo(); });
 
   /* ---------- hero 精选卡片点击：全屏播放 ---------- */
-  const heroVideos = { 'hero-01': 'videos/hero-01.mp4', 'hero-02': 'https://github.com/Erdayes/aigc-portfolio/releases/download/enhanced-videos-20261213/ep02-1-original.mp4', 'hero-03': 'videos/hero-03.mp4', 'ep01': 'https://github.com/Erdayes/aigc-portfolio/releases/download/enhanced-videos-20261213/ep01-original.mp4', 'ep02-1': 'https://github.com/Erdayes/aigc-portfolio/releases/download/enhanced-videos-20261213/ep02-1-original.mp4', 'ep02-2': 'https://github.com/Erdayes/aigc-portfolio/releases/download/enhanced-videos-20261213/ep02-2-original.mp4' };
+  const heroVideos = { 'hero-01': 'videos/hero-01.mp4', 'hero-02': 'https://github.com/Erdayes/aigc-portfolio/releases/download/enhanced-videos-20261213/ep02-1-fast.mp4', 'hero-03': 'videos/hero-03.mp4', 'ep01': 'https://github.com/Erdayes/aigc-portfolio/releases/download/enhanced-videos-20261213/ep01-fast.mp4', 'ep02-1': 'https://github.com/Erdayes/aigc-portfolio/releases/download/enhanced-videos-20261213/ep02-1-fast.mp4', 'ep02-2': 'https://github.com/Erdayes/aigc-portfolio/releases/download/enhanced-videos-20261213/ep02-2-fast.mp4' };
+  const warmedVideos = new Map();
+  function warmVideo(src){
+    if(!src || warmedVideos.has(src)) return;
+    const video = document.createElement('video');
+    video.preload = 'metadata'; video.muted = true; video.src = src;
+    warmedVideos.set(src, video); video.load();
+  }
+  document.querySelectorAll('[data-shot]').forEach(card => {
+    const warm = () => warmVideo(heroVideos[card.dataset.shot]);
+    card.addEventListener('pointerenter', warm, {once:true});
+    card.addEventListener('focus', warm, {once:true});
+    card.addEventListener('touchstart', warm, {once:true,passive:true});
+  });
+  window.addEventListener('load', () => {
+    setTimeout(() => [...new Set(Object.values(heroVideos))].forEach(warmVideo), 1200);
+    ordered.forEach(item => { const image = new Image(); image.src = item.poster; });
+  }, {once:true});
   document.querySelectorAll('.hero-shot').forEach(s => {
     s.addEventListener('click', e => {
       e.preventDefault();
@@ -1186,6 +1209,29 @@ function resize(){
   camera.aspect = w / h; camera.updateProjectionMatrix();
 }
 
+let greenModelPromise;
+function getGreenModel(){
+  if(!greenModelPromise) greenModelPromise = (async () => {
+    const parts = await Promise.all([0,1,2,3,4,5,6,7].map(async i => {
+      const response = await fetch('models/green-fast-' + i + '.bin');
+      if(!response.ok) throw new Error('Model download failed');
+      return response.arrayBuffer();
+    }));
+    const stream = new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'));
+    const buffer = await new Response(stream).arrayBuffer();
+    return new GLTFLoader().parseAsync(buffer, 'models/');
+  })().catch(error => {greenModelPromise = null; throw error;});
+  return greenModelPromise;
+}
+const modelCard = document.querySelector('[data-char="green"]');
+if(modelCard){
+  new IntersectionObserver((entries, observer) => {
+    if(entries.some(entry => entry.isIntersecting)){
+      getGreenModel().catch(()=>{}); observer.disconnect();
+    }
+  }, {rootMargin:'1000px'}).observe(modelCard);
+  modelCard.addEventListener('pointerenter', () => getGreenModel().catch(()=>{}), {once:true});
+}
 async function open3D(cfg){
   currentCfg = cfg;
   fsName.textContent = cfg.name;
@@ -1204,12 +1250,7 @@ async function open3D(cfg){
   aura.visible = false; ringA.visible = false; ringB.visible = false;
   fsLoading.textContent = '模型加载中…';
   fsLoading.style.display = 'grid';
-  let modelUrl = cfg.glb;
-  if (cfg.glb.includes('insect_green.glb')) {
-    try { const parts = await Promise.all([0,1,2].map(async i => { const r = await fetch(cfg.glb + '.part' + i); if (!r.ok) throw new Error('model download failed'); return r.arrayBuffer(); })); modelUrl = URL.createObjectURL(new Blob(parts, {type:'model/gltf-binary'})); }
-    catch (error) { fsLoading.textContent = '模型加载失败，请检查网络后重试'; return; }
-  }
-  new GLTFLoader().load(modelUrl, (gltf) => {
+  getGreenModel().then((gltf) => {
     const obj = gltf.scene || gltf;
     fitGLB(obj);
     enhanceMaterials(obj);
@@ -1228,7 +1269,7 @@ async function open3D(cfg){
     controls.target.set(0, size.y * 0.5, 0);
     controls.update();
     fsLoading.style.display = 'none';
-  }, undefined, () => {
+  }).catch(() => {
     fsLoading.textContent = '模型加载失败，请检查网络后重试';
     fsLoading.style.display = 'grid';
   });
