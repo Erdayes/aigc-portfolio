@@ -789,32 +789,7 @@ html:has(dialog[open]){overflow:hidden}
 
   /* ---------- 全屏视频播放器 ---------- */
   const videofs = $('videofs'), vfPlayer = $('videofs-player');
-  let videoRequest = 0;
-  const originalEpisodeUrls = {};
-  const originalVideoParts = {"videos/ep01-enhanced": ["videos/original/ep01-00.bin", "videos/original/ep01-01.bin", "videos/original/ep01-02.bin", "videos/original/ep01-03.bin", "videos/original/ep01-04.bin", "videos/original/ep01-05.bin", "videos/original/ep01-06.bin", "videos/original/ep01-07.bin", "videos/original/ep01-08.bin", "videos/original/ep01-09.bin", "videos/original/ep01-10.bin", "videos/original/ep01-11.bin", "videos/original/ep01-12.bin", "videos/original/ep01-13.bin", "videos/original/ep01-14.bin", "videos/original/ep01-15.bin", "videos/original/ep01-16.bin", "videos/original/ep01-17.bin", "videos/original/ep01-18.bin", "videos/original/ep01-19.bin", "videos/original/ep01-20.bin", "videos/original/ep01-21.bin", "videos/original/ep01-22.bin", "videos/original/ep01-23.bin", "videos/original/ep01-24.bin", "videos/original/ep01-25.bin", "videos/original/ep01-26.bin", "videos/original/ep01-27.bin"], "videos/ep02-1-enhanced": ["videos/original/ep02-1-00.bin", "videos/original/ep02-1-01.bin", "videos/original/ep02-1-02.bin", "videos/original/ep02-1-03.bin", "videos/original/ep02-1-04.bin", "videos/original/ep02-1-05.bin", "videos/original/ep02-1-06.bin", "videos/original/ep02-1-07.bin", "videos/original/ep02-1-08.bin", "videos/original/ep02-1-09.bin", "videos/original/ep02-1-10.bin"], "videos/ep02-2-enhanced": ["videos/original/ep02-2-00.bin", "videos/original/ep02-2-01.bin", "videos/original/ep02-2-02.bin", "videos/original/ep02-2-03.bin", "videos/original/ep02-2-04.bin", "videos/original/ep02-2-05.bin", "videos/original/ep02-2-06.bin", "videos/original/ep02-2-07.bin", "videos/original/ep02-2-08.bin", "videos/original/ep02-2-09.bin", "videos/original/ep02-2-10.bin", "videos/original/ep02-2-11.bin", "videos/original/ep02-2-12.bin"]};
-  async function playFullscreen(src){
-    const request = ++videoRequest;
-    if(originalVideoParts[src]){
-      videofs.classList.add('open');
-      videofs.setAttribute('aria-hidden','false');
-      document.body.style.overflow = 'hidden';
-      vfPlayer.setAttribute('aria-label', '视频正在加载，请稍候');
-      try {
-        if(!originalEpisodeUrls[src]){
-          const parts = await Promise.all(originalVideoParts[src].map(async path => {
-            const response = await fetch(path);
-            if(!response.ok) throw new Error('Video download failed');
-            return response.arrayBuffer();
-          }));
-          if(!originalEpisodeUrls[src]) originalEpisodeUrls[src] = URL.createObjectURL(new Blob(parts, {type:'video/mp4'}));
-        }
-        if(request !== videoRequest) return;
-        src = originalEpisodeUrls[src];
-      } catch(error){
-        if(request === videoRequest) { closeVideo(); alert('视频加载失败，请稍后重试。'); }
-        return;
-      }
-    }
+  function playFullscreen(src){
     vfPlayer.setAttribute('aria-label', '视频播放器');
     vfPlayer.removeAttribute('poster');
     vfPlayer.preload = 'auto';
@@ -825,7 +800,6 @@ html:has(dialog[open]){overflow:hidden}
     vfPlayer.play().catch(()=>{});
   }
   function closeVideo(){
-    ++videoRequest;
     videofs.classList.remove('open');
     videofs.setAttribute('aria-hidden','true');
     document.body.style.overflow = '';
@@ -835,7 +809,7 @@ html:has(dialog[open]){overflow:hidden}
   window.addEventListener('keydown', e => { if(e.key === 'Escape' && videofs.classList.contains('open')) closeVideo(); });
 
   /* ---------- hero 精选卡片点击：全屏播放 ---------- */
-  const heroVideos = { 'hero-01': 'videos/home-middle-dec13-v4.mp4', 'hero-02': 'videos/home-first-v4.mp4', 'hero-03': 'videos/hero-03.mp4', 'ep01': 'videos/ep01-fast.mp4', 'ep02-1': 'videos/ep02-1-fast.mp4', 'ep02-2': 'videos/ep02-2-fast.mp4' };
+  const heroVideos = { 'hero-01': 'videos/home-middle-dec13-v4-web.mp4', 'hero-02': 'videos/home-first-v4-web.mp4', 'hero-03': 'videos/hero-03.mp4', 'ep01': 'videos/ep01-fast-web.mp4', 'ep02-1': 'videos/ep02-1-fast-web.mp4', 'ep02-2': 'videos/ep02-2-fast-web.mp4' };
   const warmedVideos = new Map();
   function warmVideo(src){
     if(!src || warmedVideos.has(src)) return;
@@ -850,7 +824,6 @@ html:has(dialog[open]){overflow:hidden}
     card.addEventListener('touchstart', warm, {once:true,passive:true});
   });
   window.addEventListener('load', () => {
-    setTimeout(() => [...new Set(Object.values(heroVideos))].forEach(warmVideo), 1200);
     ordered.forEach(item => { const image = new Image(); image.src = item.poster; });
   }, {once:true});
   document.querySelectorAll('.hero-shot').forEach(s => {
@@ -1228,7 +1201,7 @@ if(modelCard){
     if(entries.some(entry => entry.isIntersecting)){
       getGreenModel().catch(()=>{}); observer.disconnect();
     }
-  }, {rootMargin:'1000px'}).observe(modelCard);
+  }, {rootMargin:'300px'}).observe(modelCard);
   modelCard.addEventListener('pointerenter', () => getGreenModel().catch(()=>{}), {once:true});
 }
 async function open3D(cfg){
