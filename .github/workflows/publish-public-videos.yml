@@ -36,6 +36,9 @@ jobs:
           gh release download enhanced-videos-20261213 --dir /tmp --clobber --pattern portfolio-streams.zip
           unzip -q /tmp/portfolio-streams.zip -d _site/videos
           test -s _site/videos/stream/ep01-fast-web/init.mp4
+          gh release download enhanced-videos-20261213 --dir /tmp --clobber --pattern portfolio-streams.zip
+          unzip -q /tmp/portfolio-streams.zip -d _site/videos
+          test -s _site/videos/stream/ep01-fast-web/init.mp4
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

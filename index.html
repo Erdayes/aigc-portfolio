@@ -819,6 +819,12 @@ function playStream(video, src, manifest){
         if(!response.ok) throw Error('Video request failed');
         return response.arrayBuffer();
       };
+      const requests = new Map();
+      const getPart = index => {
+        if(!requests.has(index)) requests.set(index, get(config.parts[index].file));
+        return requests.get(index);
+      };
+      getPart(0).catch(()=>{});
       const append = data => new Promise((resolve,reject) => {
         buffer.addEventListener('updateend', resolve, {once:true});
         buffer.addEventListener('error', reject, {once:true});
@@ -839,9 +845,12 @@ function playStream(video, src, manifest){
           await new Promise(resolve => setTimeout(resolve,150));
           continue;
         }
-        const data = await get(config.parts[index].file);
+        for(let next=index+1;next<=index+2 && next<config.parts.length;next++){
+          if(!appended.has(next)) getPart(next).catch(()=>{});
+        }
+        const data = await getPart(index);
         if(stopped) break;
-        await append(data); appended.add(index);
+        await append(data); appended.add(index); requests.delete(index);
       }
     } catch(error){
       if(!stopped){
