@@ -830,7 +830,7 @@ html:has(dialog[open]){overflow:hidden}
   window.addEventListener('keydown', e => { if(e.key === 'Escape' && videofs.classList.contains('open')) closeVideo(); });
 
   /* ---------- hero 精选卡片点击：全屏播放 ---------- */
-  const heroVideos = { 'hero-01': 'videos/hero-01.mp4', 'hero-02': 'videos/ep02-1-enhanced', 'hero-03': 'videos/hero-03.mp4', 'ep01': 'videos/ep01-enhanced', 'ep02-1': 'videos/ep02-1-enhanced', 'ep02-2': 'videos/ep02-2-enhanced' };
+  const heroVideos = { 'hero-01': 'videos/hero-01.mp4', 'hero-02': 'https://github.com/Erdayes/aigc-portfolio/releases/download/enhanced-videos-20261213/ep02-1-original.mp4', 'hero-03': 'videos/hero-03.mp4', 'ep01': 'https://github.com/Erdayes/aigc-portfolio/releases/download/enhanced-videos-20261213/ep01-original.mp4', 'ep02-1': 'https://github.com/Erdayes/aigc-portfolio/releases/download/enhanced-videos-20261213/ep02-1-original.mp4', 'ep02-2': 'https://github.com/Erdayes/aigc-portfolio/releases/download/enhanced-videos-20261213/ep02-2-original.mp4' };
   document.querySelectorAll('.hero-shot').forEach(s => {
     s.addEventListener('click', e => {
       e.preventDefault();
