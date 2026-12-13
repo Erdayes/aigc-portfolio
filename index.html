@@ -835,7 +835,7 @@ html:has(dialog[open]){overflow:hidden}
   window.addEventListener('keydown', e => { if(e.key === 'Escape' && videofs.classList.contains('open')) closeVideo(); });
 
   /* ---------- hero 精选卡片点击：全屏播放 ---------- */
-  const heroVideos = { 'hero-01': 'https://github.com/Erdayes/aigc-portfolio/releases/download/enhanced-videos-20261213/home-middle-dec13-v4.mp4', 'hero-02': 'https://github.com/Erdayes/aigc-portfolio/releases/download/enhanced-videos-20261213/home-first-v4.mp4', 'hero-03': 'videos/hero-03.mp4', 'ep01': 'https://github.com/Erdayes/aigc-portfolio/releases/download/enhanced-videos-20261213/ep01-fast.mp4', 'ep02-1': 'https://github.com/Erdayes/aigc-portfolio/releases/download/enhanced-videos-20261213/ep02-1-fast.mp4', 'ep02-2': 'https://github.com/Erdayes/aigc-portfolio/releases/download/enhanced-videos-20261213/ep02-2-fast.mp4' };
+  const heroVideos = { 'hero-01': 'videos/home-middle-dec13-v4.mp4', 'hero-02': 'videos/home-first-v4.mp4', 'hero-03': 'videos/hero-03.mp4', 'ep01': 'videos/ep01-fast.mp4', 'ep02-1': 'videos/ep02-1-fast.mp4', 'ep02-2': 'videos/ep02-2-fast.mp4' };
   const warmedVideos = new Map();
   function warmVideo(src){
     if(!src || warmedVideos.has(src)) return;
